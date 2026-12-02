@@ -6,7 +6,7 @@ This is the operating plan for turning the eight SafetyCatch repositories into a
 
 | Step | Why | How |
 |---|---|---|
-| Pick the final name | "SafetyCatch" is a working name | Search USPTO, EUIPO, WIPO Global Brand Database, GitHub, npm, Chrome Web Store, Play Store. Rename everywhere with one search-and-replace. |
+| Confirm the name | "SafetyCatch" was chosen on 26 Nov 2026 after GitHub, npm and domain checks; a trademark search is still open | Search USPTO, EUIPO, WIPO Global Brand Database, GitHub, npm, Chrome Web Store, Play Store. Rename everywhere with one search-and-replace. |
 | Create a GitHub **organization** (not a personal account) | Open Source Collective and most funders require organization-owned repos; it survives if one person leaves | Org settings: require 2FA for all members; at least two owners. |
 | One repo per project | Matches the folder layout; independent releases | `<org>/safetycatch-engine`, `<org>/safetycatch-browser-extension`, … |
 | Protect `main` | A security tool's release pipeline is its crown jewel (Trivy was compromised in March 2026 via CI) | Repository rulesets: pull request required, 1 approval (2 for release workflows), status checks required, no force-push, linear history. |

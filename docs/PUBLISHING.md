@@ -14,16 +14,13 @@ The descriptions below do not contain the brand, so they work with any final nam
 
 Alternatives considered: **MIT** (simpler but no patent grant), **MPL-2.0** (changed files must stay open — a middle ground if closed copies of the engine become a worry), **GPL-3.0 / AGPL-3.0** (forces all copies to stay open, but the FSF says it conflicts with Apple's App Store terms and it puts off companies). Keep Apache-2.0.
 
-## Visibility: public, after a short private pre-launch
+## Visibility: public, except the takedown kit
 
-All nine repositories should be **public** at launch. A security tool has to be auditable to be trusted; public repositories get unlimited free GitHub Actions minutes and free secret scanning, push protection, Dependabot, CodeQL and private vulnerability reporting; only public repositories appear in search engines; and the grants above require public open source.
+**Status (27 Nov 2026): published** at `https://github.com/FarooqAzamdogar/<repository>`. Eight repositories are public and `safetycatch-takedown-kit` is private. Each has its description and topics set, version tags (`v0.1.0`; the engine also `v0.1.1` and `v0.1.2`), Dependabot alerts and security updates on, and private vulnerability reporting on (public repositories). Commits use the GitHub no-reply address, so no personal email is published.
 
-Create them **private first** for one to two weeks, then switch all of them to public together on launch day:
+Why public: a security tool has to be auditable to be trusted; public repositories get unlimited free GitHub Actions minutes and free secret scanning, push protection, Dependabot, CodeQL and private vulnerability reporting; only public repositories appear in search engines; and the grants in the playbook require public open source.
 
-1. Finish the rename to the final brand and the current clean-up.
-2. Trademark search; register the domain.
-3. Decide which email address the commits show. The local commits record the author email chosen on 26 Nov 2026; once public, anyone can read it. Before the first push, the history can be rewritten to your GitHub no-reply address (Settings → Emails on GitHub).
-4. Turn on the organisation security settings in `OPEN-SOURCE-PLAYBOOK.md` (two-factor for members, branch rules, private vulnerability reporting, secret scanning, Dependabot).
+Still open before a wider launch: a trademark search for the name, registering the domain (then set it as each repository's website), moving the repositories into a GitHub organisation (the playbook explains why: funders and continuity), and branch rules on `main`.
 
 **Exception: the takedown kit stays private until a lawyer has reviewed its legal templates** (TAKE IT DOWN Act, DMCA and DSA notices). A wrong template could hurt the people it is meant to help. Free help may be available from a law-school clinic or a digital-rights organisation.
 
