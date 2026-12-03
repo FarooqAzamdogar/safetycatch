@@ -10,6 +10,7 @@
 // - an accessibility audit with axe-core (WCAG 2.1 A and AA rules plus best
 //   practices) finds no violations.
 // SHOTS=<folder> saves full-page screenshots for review (default: .shots/).
+// SITE_URL=<address> checks a published copy instead of dist/.
 //   node scripts/build.ts && node scripts/check.ts
 
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -36,7 +37,9 @@ const VIEWPORTS: ReadonlyArray<readonly [string, number, number, boolean]> = [
   ['small-320', 320, 640, true],
 ];
 
-const server = await serve(path.join(ROOT, 'dist'));
+// SITE_URL=https://safetycatch.github.io/safetycatch/ checks the live site instead of dist/.
+const SITE_URL = process.env['SITE_URL'];
+const server = SITE_URL ? { url: SITE_URL.endsWith('/') ? SITE_URL : `${SITE_URL}/`, close: async () => undefined } : await serve(path.join(ROOT, 'dist'));
 const browser = await Browser.launch();
 
 async function load(p: Page, url: string): Promise<void> {

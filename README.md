@@ -2,6 +2,8 @@
 
 **Open-source, on-device protection for the moments scams and data theft depend on.**
 
+Website: **https://safetycatch.github.io/safetycatch/** (source in [site/](site/), built and checked in headless Chrome by the `Website` workflow).
+
 AI has made phishing, deepfake fraud and data theft cheaper and more convincing, but almost every attack still needs you (or your AI agent) to *do* something: paste a command, type a login code, scan a QR code, approve an app, share a photo, run a plugin. SafetyCatch checks those actions privately on your own device and explains the risk in plain language.
 
 > SafetyCatch was first developed under the working name "ActionGuard". See `docs/PUBLISHING.md` for the name check, licence and launch plan.
@@ -10,11 +12,11 @@ AI has made phishing, deepfake fraud and data theft cheaper and more convincing,
 
 | Project | What it protects | Form | Status |
 |---|---|---|---|
-| [safetycatch-engine](safetycatch-engine/) | Shared detection rules for links, commands, logins, QR codes, secrets, downloads and scam messages | TypeScript library + CLI | v0.1.14: 1,543 tests; every check under 1 ms (p95); honest public benchmark in BENCHMARKS.md |
+| [safetycatch-engine](safetycatch-engine/) | Shared detection rules for links, commands, logins, QR codes, secrets, downloads and scam messages | TypeScript library + CLI | v0.1.15: 1,622 tests; every check under 1 ms (p95); honest public benchmark in BENCHMARKS.md |
 | [safetycatch-browser-extension](safetycatch-browser-extension/) — **flagship** | Fake "paste this command" pages (ClickFix), device-code and OAuth phishing, look-alike login pages, AI-chat data leaks, risky downloads | Browser extension (Chrome, Edge, Firefox) | v0.1: 251 tests + real-browser checks (Chrome); Firefox build not yet run |
 | [safetycatch-scam-checker](safetycatch-scam-checker/) | Links and messages shared from any app, safe QR scanning (link-device, wallet, payment and login-code QR traps) | Installable web app (Android and iPhone) — **try it: https://safetycatch.github.io/safetycatch-scam-checker/** | v0.1: 261 tests + 81 real-browser checks, also on the published site; untested on a real phone |
-| [safetycatch-clipboard-guard](safetycatch-clipboard-guard/) | Dangerous commands on the clipboard; browsers relaunched to steal cookies | Background guard (Windows first) | v0.1: 315 tests + 32 live clipboard checks (Windows 11); Windows only |
-| [safetycatch-mcp-guard](safetycatch-mcp-guard/) | AI coding agents and MCP tools: config tampering, rug pulls, hidden instructions, misuse by malicious packages | Node CLI + Claude Code hook | v0.1: 737 tests; hook verified on sample actions; untested against live agents |
+| [safetycatch-clipboard-guard](safetycatch-clipboard-guard/) | Dangerous commands on the clipboard; browsers relaunched to steal cookies | Background guard (Windows first) | v0.1: 316 tests + 32 live clipboard checks (Windows 11); Windows only |
+| [safetycatch-mcp-guard](safetycatch-mcp-guard/) | AI coding agents and MCP tools: config tampering, rug pulls, hidden instructions, misuse by malicious packages | Node CLI + Claude Code hook | v0.1: 740 tests; hook verified on sample actions, including shell commands sent through MCP tools; untested against live agents |
 | [safetycatch-photo-privacy](safetycatch-photo-privacy/) | Hidden location and device data in photos; faces before sharing; Content Credentials | Web app + CLI | v0.1: 119 tests + 32 real-browser checks; first visit 53 KB (face finder downloads on first use) |
 | [safetycatch-takedown-kit](safetycatch-takedown-kit/) | Victims of leaked intimate images, sextortion or sexual deepfakes: evidence, local hashing, takedown notices, 48-hour tracking | Offline web app | v0.1: 135 tests + 18 real-browser checks; legal templates need a lawyer's review before public use |
 | [safetycatch-stalkerware-check](safetycatch-stalkerware-check/) | Stalkerware, spyware-like settings and banking-trojan signs on Android | Node CLI over USB (ADB) | v0.1: 188 tests on simulated phones; untested on a real phone |
