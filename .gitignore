@@ -10,6 +10,8 @@
 /safetycatch-stalkerware-check/
 
 node_modules/
+site/dist/
+site/.shots/
 *.log
 .DS_Store
 Thumbs.db
