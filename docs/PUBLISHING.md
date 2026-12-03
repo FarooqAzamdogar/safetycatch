@@ -16,7 +16,7 @@ Alternatives considered: **MIT** (simpler but no patent grant), **MPL-2.0** (cha
 
 ## Visibility: public, except the takedown kit
 
-**Status (27 Nov 2026): published** at `https://github.com/FarooqAzamdogar/<repository>`. Eight repositories are public and `safetycatch-takedown-kit` is private. Each has its description and topics set, version tags (`v0.1.0`; the engine also `v0.1.1` and `v0.1.2`), Dependabot alerts and security updates on, and private vulnerability reporting on (public repositories). Commits use the GitHub no-reply address, so no personal email is published.
+**Status: published** on 27 Nov 2026, and moved on 4 Dec 2026 to the GitHub organization **safetycatch**: `https://github.com/safetycatch/<repository>` (the old `github.com/FarooqAzamdogar/<repository>` addresses redirect there). Eight repositories are public and `safetycatch-takedown-kit` is private. Each has its description and topics set, version tags (`v0.1.0`; the engine also `v0.1.1` and `v0.1.2`), Dependabot alerts and security updates on, and private vulnerability reporting on (public repositories). Commits use the GitHub no-reply address, so no personal email is published.
 
 Why public: a security tool has to be auditable to be trusted; public repositories get unlimited free GitHub Actions minutes and free secret scanning, push protection, Dependabot, CodeQL and private vulnerability reporting; only public repositories appear in search engines; and the grants in the playbook require public open source.
 
