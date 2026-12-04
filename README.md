@@ -12,7 +12,7 @@ AI has made phishing, deepfake fraud and data theft cheaper and more convincing,
 
 | Project | What it protects | Form | Status |
 |---|---|---|---|
-| [safetycatch-engine](safetycatch-engine/) | Shared detection rules for links, commands, logins, QR codes, secrets, downloads and scam messages | TypeScript library + CLI | v0.1.16: 1,643 tests; every check under 1 ms (p95); honest public benchmark in BENCHMARKS.md |
+| [safetycatch-engine](safetycatch-engine/) | Shared detection rules for links, commands, logins, QR codes, secrets, downloads and scam messages | TypeScript library + CLI | v0.1.17: 1,684 tests; every check under 1 ms (p95); honest public benchmark in BENCHMARKS.md |
 | [safetycatch-browser-extension](safetycatch-browser-extension/) — **flagship** | Fake "paste this command" pages (ClickFix), device-code and OAuth phishing, look-alike login pages, AI-chat data leaks, risky downloads | Browser extension (Chrome, Edge, Firefox) | v0.1: 251 tests + real-browser checks (Chrome); Firefox build not yet run |
 | [safetycatch-scam-checker](safetycatch-scam-checker/) | Links and messages shared from any app, safe QR scanning (link-device, wallet, payment and login-code QR traps) | Installable web app (Android and iPhone) — **try it: https://safetycatch.github.io/safetycatch-scam-checker/** | v0.1: 261 tests + 81 real-browser checks, also on the published site; untested on a real phone |
 | [safetycatch-clipboard-guard](safetycatch-clipboard-guard/) | Dangerous commands on the clipboard; browsers relaunched to steal cookies | Background guard (Windows first) | v0.1: 316 tests + 32 live clipboard checks (Windows 11); Windows only |
