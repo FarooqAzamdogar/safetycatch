@@ -23,7 +23,18 @@ const APP = path.resolve(HERE, '../../safetycatch-scam-checker/dist');
 const OUT = path.resolve(HERE, '../src/img');
 
 const PARCEL = 'Your parcel is on hold. Pay the customs fee of 2.99 within 24 hours or it will be returned: http://post-delivery-fee.example/pay';
-const URDU = 'آپ کا بینک اکاؤنٹ بند کر دیا گیا ہے۔ اپنا اے ٹی ایم کارڈ نمبر اور پن کوڈ فوری طور پر اس نمبر پر بھیجیں 03001234567';
+// The same bank scam in each language of the app, for the website's language
+// picker (app-lang-<code>.webp). Made-up numbers from test or unused ranges.
+const BANK_SCAM: Readonly<Record<string, string>> = {
+  en: 'Your bank account has been blocked. Send your ATM card number and PIN to this number right away: 07700 900123',
+  es: 'Su cuenta bancaria ha sido bloqueada. Envíe de inmediato el número de su tarjeta y su PIN a este número: 600 000 123',
+  fr: 'Votre compte bancaire a été bloqué. Envoyez immédiatement le numéro de votre carte bancaire et votre code PIN à ce numéro : 06 00 00 01 23',
+  pt: 'Sua conta bancária foi bloqueada. Envie imediatamente o número do seu cartão e a sua senha para este número: 11 90000-0123',
+  ar: 'تم إيقاف حسابك البنكي. أرسل رقم بطاقة الصراف الآلي والرقم السري فوراً إلى هذا الرقم 0500000123',
+  hi: 'आपका बैंक खाता बंद कर दिया गया है। अपना एटीएम कार्ड नंबर और पिन तुरंत इस नंबर पर भेजें 9000000123',
+  ur: 'آپ کا بینک اکاؤنٹ بند کر دیا گیا ہے۔ اپنا اے ٹی ایم کارڈ نمبر اور پن کوڈ فوری طور پر اس نمبر پر بھیجیں 03001234567',
+  id: 'Rekening bank Anda telah diblokir. Segera kirim nomor kartu ATM dan PIN Anda ke nomor ini: 0812 0000 0123',
+};
 // The shape of a WhatsApp "link a device" code (made-up key material).
 const B64 = 'QUJDREVGR0hJSktMTU5PUFFSU1RVVldYWVphYmNkZWZnaGlqa2xtbm9wcXJzdHV2d3h5ejAxMjM0NTY3ODk=';
 const WHATSAPP = `2@${B64.slice(0, 40)},${B64.slice(0, 44)},${B64.slice(4, 48)},${B64.slice(0, 24)}`;
@@ -79,12 +90,16 @@ try {
   await new Promise((r) => setTimeout(r, 500));
   await shot('app-call');
 
-  await route('more', '#language');
-  await p.evaluate(`(() => { const s = document.querySelector('#language'); s.value = 'ur'; s.dispatchEvent(new Event('change', { bubbles: true })); })()`);
-  await p.waitFor(`document.documentElement.lang === 'ur'`, 5000);
-  await typeAndCheck(URDU);
-  await submit();
-  await shot('app-result-ur');
+  for (const [lang, text] of Object.entries(BANK_SCAM)) {
+    await route('more', '#language');
+    await p.evaluate(`(() => { const s = document.querySelector('#language'); s.value = ${js(lang)}; s.dispatchEvent(new Event('change', { bubbles: true })); })()`);
+    if (!(await p.waitFor(`document.documentElement.lang === ${js(lang)}`, 5000))) throw new Error(`app did not switch to ${lang}`);
+    await typeAndCheck(text);
+    await submit();
+    const level = await p.evaluate<string>(`document.querySelector('section.result')?.dataset.level ?? document.querySelector('section.result')?.className ?? ''`);
+    console.log(`${lang}: ${level}`);
+    await shot(`app-lang-${lang}`);
+  }
   // Leave the app in English for the next run.
   await route('more', '#language');
   await p.evaluate(`(() => { const s = document.querySelector('#language'); s.value = ''; s.dispatchEvent(new Event('change', { bubbles: true })); })()`);

@@ -122,7 +122,35 @@ try {
   const escaped = await m.evaluate<boolean>(`getComputedStyle(document.getElementById('nav-list')).display === 'none' && document.activeElement === document.querySelector('.nav__toggle')`);
   check('mobile menu opens, and Escape closes it and returns focus', closed && opened && escaped, `closed ${closed}, opened ${opened}, escape ${escaped}`);
 
-  // ---- 4. Accessibility audit (axe-core) ----------------------------------------------
+  // ---- 4. Language picker ----------------------------------------------------------------
+  // English by default; the browser's own language when the app has it; a click
+  // switches the picture; every picture the buttons point to exists.
+  const pressed = `document.querySelector('.langs__btn[aria-pressed="true"]')?.dataset.lang + ' ' + document.getElementById('lang-shot').getAttribute('src')`;
+  const en = await browser.page();
+  await en.send('Network.setUserAgentOverride', { userAgent: 'Mozilla/5.0 (site check)', acceptLanguage: 'en-GB,en' });
+  await en.viewport(1280, 800);
+  await load(en, server.url);
+  const enState = await en.evaluate<string>(pressed);
+  await en.evaluate(`document.querySelector('.langs__btn[data-lang="fr"]').click()`);
+  const clicked = await en.waitFor(`document.getElementById('lang-shot').getAttribute('src').endsWith('app-lang-fr.webp') && document.getElementById('lang-shot').complete && document.getElementById('lang-shot').naturalWidth > 0 && !document.getElementById('lang-shot').classList.contains('is-swapping')`, 8000);
+  const missing = await en.evaluate<string[]>(`Promise.all([...document.querySelectorAll('.langs__btn')].map((b) => new Promise((done) => { const i = new Image(); i.onload = () => done(i.naturalWidth > 0 ? '' : b.dataset.src); i.onerror = () => done(b.dataset.src); i.src = b.dataset.src; }))).then((a) => a.filter(Boolean))`);
+  const es = await browser.page();
+  await es.send('Network.setUserAgentOverride', { userAgent: 'Mozilla/5.0 (site check)', acceptLanguage: 'es-MX,es' });
+  await es.viewport(1280, 800);
+  await load(es, server.url);
+  const esState = await es.evaluate<string>(pressed);
+  const de = await browser.page();
+  await de.send('Network.setUserAgentOverride', { userAgent: 'Mozilla/5.0 (site check)', acceptLanguage: 'de-DE,de' });
+  await de.viewport(1280, 800);
+  await load(de, server.url);
+  const deState = await de.evaluate<string>(pressed);
+  check(
+    'language picker: English by default, the browser language when the app has it, a click switches the picture',
+    enState === 'en ./img/app-lang-en.webp' && esState === 'es ./img/app-lang-es.webp' && deState === 'en ./img/app-lang-en.webp' && clicked && missing.length === 0,
+    `en-GB: ${enState}; es-MX: ${esState}; de-DE: ${deState}; click: ${clicked}; missing: ${missing.join(', ')}`,
+  );
+
+  // ---- 5. Accessibility audit (axe-core) ----------------------------------------------
   for (const [name, width, height, mobile] of [VIEWPORTS[0], VIEWPORTS[3]] as const) {
     const a = await browser.page();
     await a.send('Page.setBypassCSP', { enabled: true });

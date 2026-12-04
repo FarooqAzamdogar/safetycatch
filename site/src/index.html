@@ -63,7 +63,7 @@
         <ul class="facts" aria-label="At a glance">
           <li><svg class="i" aria-hidden="true"><use href="#i-solid-user-slash"></use></svg>No account</li>
           <li><svg class="i" aria-hidden="true"><use href="#i-solid-eye-slash"></use></svg>No tracking</li>
-          <li><svg class="i" aria-hidden="true"><use href="#i-solid-language"></use></svg>8 languages, including Urdu and Arabic</li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-solid-language"></use></svg>Opens in your language</li>
         </ul>
       </div>
 
@@ -297,24 +297,24 @@ v.findings[0].title; <span class="c-c">// 'Classic scam text: fee or prize plus 
     <div class="wrap lang">
       <figure class="phone phone--lang">
         <div class="phone__screen">
-          <img src="./img/app-result-ur.webp" width="780" height="1688" loading="lazy" decoding="async" alt="The scam checker in Urdu, laid out right to left. A message asking for an ATM card number and PIN is rated critical.">
+          <img id="lang-shot" src="./img/app-lang-en.webp" width="780" height="1688" loading="lazy" decoding="async" alt="The scam checker in English. A message asking for an ATM card number and PIN is rated high risk.">
         </div>
       </figure>
       <div class="lang__copy">
         <p class="eyebrow">Languages</p>
-        <h2 id="lang-title">Built for the people scammers <em>target most.</em></h2>
-        <p class="section__intro">Scam texts are written in Urdu, Hindi, Arabic and Bahasa as much as in English. The scam checker speaks eight languages, including right-to-left layouts, and its rules know scam phrases in eleven, from Dutch to Hindi.</p>
-        <ul class="langs" aria-label="Languages of the scam checker">
-          <li lang="en">English</li>
-          <li lang="es">Español</li>
-          <li lang="fr">Français</li>
-          <li lang="pt">Português</li>
-          <li lang="ar" dir="rtl">العربية</li>
-          <li lang="hi">हिन्दी</li>
-          <li lang="ur" dir="rtl">اردو</li>
-          <li lang="id">Bahasa Indonesia</li>
-        </ul>
-        <p class="note"><svg class="i" aria-hidden="true"><use href="#i-solid-circle-info"></use></svg>The translations were made by machine and are waiting for native speakers. If one reads oddly, <a href="https://github.com/safetycatch/safetycatch-scam-checker/issues" rel="noopener">tell us on GitHub</a>.</p>
+        <h2 id="lang-title">It answers in <em>your</em> language.</h2>
+        <p class="section__intro">The scam checker opens in the language your phone already uses, with right-to-left layouts where needed, and its rules know scam phrases in eleven languages. Here is the same bank scam, checked in each one.</p>
+        <div class="langs" role="group" aria-label="Show the scam checker in">
+          <button type="button" class="langs__btn" data-lang="en" data-src="./img/app-lang-en.webp" data-alt="The scam checker in English. A message asking for an ATM card number and PIN is rated high risk." aria-pressed="true" lang="en">English</button>
+          <button type="button" class="langs__btn" data-lang="es" data-src="./img/app-lang-es.webp" data-alt="The scam checker in Spanish. A message asking for an ATM card number and PIN is rated high risk." aria-pressed="false" lang="es">Español</button>
+          <button type="button" class="langs__btn" data-lang="fr" data-src="./img/app-lang-fr.webp" data-alt="The scam checker in French. A message asking for an ATM card number and PIN is rated high risk." aria-pressed="false" lang="fr">Français</button>
+          <button type="button" class="langs__btn" data-lang="pt" data-src="./img/app-lang-pt.webp" data-alt="The scam checker in Portuguese. A message asking for an ATM card number and PIN is rated high risk." aria-pressed="false" lang="pt">Português</button>
+          <button type="button" class="langs__btn" data-lang="ar" data-src="./img/app-lang-ar.webp" data-alt="The scam checker in Arabic, laid out right to left. A message asking for an ATM card number and PIN is rated high risk." aria-pressed="false" lang="ar" dir="rtl">العربية</button>
+          <button type="button" class="langs__btn" data-lang="hi" data-src="./img/app-lang-hi.webp" data-alt="The scam checker in Hindi. A message asking for an ATM card number and PIN is rated high risk." aria-pressed="false" lang="hi">हिन्दी</button>
+          <button type="button" class="langs__btn" data-lang="ur" data-src="./img/app-lang-ur.webp" data-alt="The scam checker in Urdu, laid out right to left. A message asking for an ATM card number and PIN is rated critical risk." aria-pressed="false" lang="ur" dir="rtl">اردو</button>
+          <button type="button" class="langs__btn" data-lang="id" data-src="./img/app-lang-id.webp" data-alt="The scam checker in Indonesian. A message asking for an ATM card number and PIN is rated high risk." aria-pressed="false" lang="id">Bahasa Indonesia</button>
+        </div>
+        <p class="note"><svg class="i" aria-hidden="true"><use href="#i-solid-circle-info"></use></svg><span>The translations were made by machine and are waiting for native speakers. If one reads oddly, <a href="https://github.com/safetycatch/safetycatch-scam-checker/issues" rel="noopener">tell us on GitHub</a>.</span></p>
       </div>
     </div>
   </section>
@@ -327,7 +327,7 @@ v.findings[0].title; <span class="c-c">// 'Classic scam text: fee or prize plus 
           <p class="eyebrow eyebrow--night">Results</p>
           <h2 id="results-title">We publish how often it <em>misses.</em></h2>
         </div>
-        <p class="section__intro">Numbers from public datasets the rules were not tuned on, each run once after the rules were frozen. Engine 0.1.14, December 2026.</p>
+        <p class="section__intro">Numbers from public datasets the rules were not tuned on, each run once after the rules were frozen. Engine 0.1.16, December 2026.</p>
       </header>
 
       <dl class="stats">
@@ -480,8 +480,8 @@ v.findings[0].title; <span class="c-c">// 'Classic scam text: fee or prize plus 
     </nav>
     <div class="foot__legal">
       <h2 class="foot__h">Licences</h2>
-      <p>Code: Apache-2.0. Detection rules: CC BY 4.0.</p>
-      <p>Icons: <a href="https://fontawesome.com/license/free" rel="noopener">Font Awesome Free</a>, CC BY 4.0. Fonts: Geist and Instrument Serif, SIL Open Font License.</p>
+      <p>Code: Apache-2.0. Detection rules: CC&nbsp;BY&nbsp;4.0.</p>
+      <p>Icons: <a href="https://fontawesome.com/license/free" rel="noopener">Font Awesome Free</a>, CC&nbsp;BY&nbsp;4.0. Fonts: Geist and Instrument Serif, SIL Open Font License.</p>
     </div>
   </div>
 </footer>

@@ -555,9 +555,9 @@ kbd {
   text-overflow: ellipsis;
 }
 
-/* The cards sit over the edges of the phone, never over its verdict banner. */
+/* The cards sit over the edges of the phone, never over its verdict banner or its reasons. */
 .float--clip {
-  bottom: 170px;
+  bottom: 64px;
   left: -3%;
   transform: rotate(-3deg);
 }
@@ -1123,17 +1123,40 @@ kbd {
   flex-wrap: wrap;
   gap: 10px;
   margin: 28px 0 0;
-  padding: 0;
-  list-style: none;
 }
 
-.langs li {
-  padding: 8px 16px;
+.langs__btn {
+  min-height: 44px;
+  padding: 8px 18px;
   border-radius: 999px;
+  font: inherit;
   font-size: 15px;
+  color: var(--ink);
   background: rgba(255, 255, 255, 0.7);
   border: 1px solid rgba(255, 255, 255, 0.95);
   box-shadow: var(--shadow-1);
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+.langs__btn:hover {
+  background: #fff;
+  border-color: rgba(11, 93, 91, 0.35);
+}
+
+.langs__btn[aria-pressed='true'] {
+  color: #fff;
+  background: var(--brand);
+  border-color: var(--brand);
+  box-shadow: 0 8px 20px -10px rgba(11, 93, 91, 0.7);
+}
+
+.phone--lang img {
+  transition: opacity 0.25s ease;
+}
+
+.phone--lang img.is-swapping {
+  opacity: 0.35;
 }
 
 .note {
@@ -1204,9 +1227,13 @@ kbd {
   border-left: 1px solid rgba(255, 255, 255, 0.12);
 }
 
+/* Two lines kept for every label, so the four big numbers line up. */
 .stat dt {
+  min-height: 3em;
   font-size: 14.5px;
+  line-height: 1.5;
   color: #b5c1cc;
+  text-wrap: balance;
 }
 
 .stat dd {
@@ -1654,7 +1681,7 @@ kbd {
 
   .float--clip {
     top: auto;
-    bottom: 200px;
+    bottom: 110px;
     left: 2%;
   }
 
@@ -1844,6 +1871,10 @@ kbd {
   .stat:nth-child(3) {
     padding: 24px 0 16px;
     border-left: 0;
+  }
+
+  .stat dt {
+    min-height: 0;
   }
 
   .stat + .stat {
